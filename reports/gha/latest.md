@@ -1,35 +1,57 @@
-# Local CI parity report 2026-11-23
+# Local CI parity report 2026-11-30
 
 - where: GitHub Actions (ubuntu-latest, Docker)
-- commit: 8977e6a856bf4383cfaa91c8694b9d04170c061c
-- run: https://github.com/playground050/local-ci-parity/actions/runs/45132543608
+- commit: d964feecbfab82ad7cc65f1af9455ffdd1c37e9e
+- run: https://github.com/playground050/local-ci-parity/actions/runs/46380972427
 - local_ci: github:playground050/local-ci@parity-and-podman (f88eace)
 - local_ci_exit: 0
 
 **要確認 0** ／ 既知の違い 169 ／ 一致 261（実行ごとに変わる 39 項目は除外）
 
-## 前回（2026-11-20）からの変化
+## 前回（2026-11-23）からの変化
 
-**新しく出た違い（26）**
+**新しく出た違い（21）**
 
 | 種類 | 項目 | GitHub | Local CI |
 | --- | --- | --- | --- |
-| 値が違う | `probe.contexts.github.event_name` | schedule | push |
+| 値が違う | `probe.env_github.GITHUB_API_URL` | https://api.github.com | http://host.docker.internal:45505 |
+| 値が違う | `probe.env_github.GITHUB_ARTIFACTS` | /home/runner/work/_temp/_runner_file_commands/artifacts_bf772f57-50ce… | /home/runner/_work/_temp/_runner_file_commands/artifacts_d1d1e4e8-ca4… |
+| 値が違う | `probe.env_github.GITHUB_ARTIFACTS_LIST` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_bf772f57… | /home/runner/_work/_temp/_runner_file_commands/artifacts_list_d1d1e4e… |
+| 値が違う | `probe.env_github.GITHUB_ENV` | /home/runner/work/_temp/_runner_file_commands/set_env_bf772f57-50ce-4… | /home/runner/_work/_temp/_runner_file_commands/set_env_d1d1e4e8-ca4d-… |
+| 値が違う | `probe.env_github.GITHUB_GRAPHQL_URL` | https://api.github.com/graphql | http://host.docker.internal:45505/_graphql |
+| 値が違う | `probe.env_github.GITHUB_OUTPUT` | /home/runner/work/_temp/_runner_file_commands/set_output_bf772f57-50c… | /home/runner/_work/_temp/_runner_file_commands/set_output_d1d1e4e8-ca… |
+| 値が違う | `probe.env_github.GITHUB_PATH` | /home/runner/work/_temp/_runner_file_commands/add_path_bf772f57-50ce-… | /home/runner/_work/_temp/_runner_file_commands/add_path_d1d1e4e8-ca4d… |
+| 値が違う | `probe.env_github.GITHUB_STATE` | /home/runner/work/_temp/_runner_file_commands/save_state_bf772f57-50c… | /home/runner/_work/_temp/_runner_file_commands/save_state_d1d1e4e8-ca… |
+| 値が違う | `probe.env_github.GITHUB_STEP_SUMMARY` | /home/runner/work/_temp/_runner_file_commands/step_summary_bf772f57-5… | /home/runner/_work/_temp/_runner_file_commands/step_summary_d1d1e4e8-… |
+| 値が違う | `probe.git.branch` | main | d964feecbfab82ad7cc65f1af9455ffdd1c37e9e |
+| 値が違う | `probe.git.commit_count` | 64 | 1 |
+| 値が違う | `probe.tools.ansible` | ansible [core 2.22.0] | null |
+| GitHub にだけある | `probe.contexts.github.artifacts` | /home/runner/work/_temp/_runner_file_commands/artifacts_8133ce9d-b8b4… | — |
+| GitHub にだけある | `probe.contexts.github.artifacts_list` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_8133ce9d… | — |
+| GitHub にだけある | `probe.contexts.github.env` | /home/runner/work/_temp/_runner_file_commands/set_env_8133ce9d-b8b4-4… | — |
+| GitHub にだけある | `probe.contexts.github.output` | /home/runner/work/_temp/_runner_file_commands/set_output_8133ce9d-b8b… | — |
+| GitHub にだけある | `probe.contexts.github.path` | /home/runner/work/_temp/_runner_file_commands/add_path_8133ce9d-b8b4-… | — |
+| GitHub にだけある | `probe.contexts.github.state` | /home/runner/work/_temp/_runner_file_commands/save_state_8133ce9d-b8b… | — |
+| GitHub にだけある | `probe.contexts.github.step_summary` | /home/runner/work/_temp/_runner_file_commands/step_summary_8133ce9d-b… | — |
+| GitHub にだけある | `probe.contexts.runner.name` | GitHub Actions 1000001613 | — |
+| Local CI にだけある | `probe.env_github.RUNNER_REPOSITORY_URL` | — | http://host.docker.internal:45505/playground050/local-ci-parity |
+
+**解消した違い（21）**
+
+| 種類 | 項目 | GitHub | Local CI |
+| --- | --- | --- | --- |
 | 値が違う | `probe.env_github.GITHUB_API_URL` | https://api.github.com | http://host.docker.internal:45733 |
 | 値が違う | `probe.env_github.GITHUB_ARTIFACTS` | /home/runner/work/_temp/_runner_file_commands/artifacts_9f36aca5-0a45… | /home/runner/_work/_temp/_runner_file_commands/artifacts_d5b5a699-836… |
 | 値が違う | `probe.env_github.GITHUB_ARTIFACTS_LIST` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_9f36aca5… | /home/runner/_work/_temp/_runner_file_commands/artifacts_list_d5b5a69… |
 | 値が違う | `probe.env_github.GITHUB_ENV` | /home/runner/work/_temp/_runner_file_commands/set_env_9f36aca5-0a45-4… | /home/runner/_work/_temp/_runner_file_commands/set_env_d5b5a699-8360-… |
-| 値が違う | `probe.env_github.GITHUB_EVENT_NAME` | schedule | push |
 | 値が違う | `probe.env_github.GITHUB_GRAPHQL_URL` | https://api.github.com/graphql | http://host.docker.internal:45733/_graphql |
 | 値が違う | `probe.env_github.GITHUB_OUTPUT` | /home/runner/work/_temp/_runner_file_commands/set_output_9f36aca5-0a4… | /home/runner/_work/_temp/_runner_file_commands/set_output_d5b5a699-83… |
 | 値が違う | `probe.env_github.GITHUB_PATH` | /home/runner/work/_temp/_runner_file_commands/add_path_9f36aca5-0a45-… | /home/runner/_work/_temp/_runner_file_commands/add_path_d5b5a699-8360… |
 | 値が違う | `probe.env_github.GITHUB_STATE` | /home/runner/work/_temp/_runner_file_commands/save_state_9f36aca5-0a4… | /home/runner/_work/_temp/_runner_file_commands/save_state_d5b5a699-83… |
 | 値が違う | `probe.env_github.GITHUB_STEP_SUMMARY` | /home/runner/work/_temp/_runner_file_commands/step_summary_9f36aca5-0… | /home/runner/_work/_temp/_runner_file_commands/step_summary_d5b5a699-… |
-| 値が違う | `probe.expressions.EXPR_EVENT` | schedule | push |
 | 値が違う | `probe.git.branch` | main | 8977e6a856bf4383cfaa91c8694b9d04170c061c |
 | 値が違う | `probe.git.commit_count` | 59 | 1 |
-| 値が違う | `probe.git.last_commit_author` | playground050 | local-ci |
-| 値が違う | `probe.tools.node` | v24.22.3 | v24.22.1 |
+| 値が違う | `probe.tools.ansible` | ansible [core 2.21.6] | null |
 | GitHub にだけある | `probe.contexts.github.artifacts` | /home/runner/work/_temp/_runner_file_commands/artifacts_c0c1fafa-8284… | — |
 | GitHub にだけある | `probe.contexts.github.artifacts_list` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_c0c1fafa… | — |
 | GitHub にだけある | `probe.contexts.github.env` | /home/runner/work/_temp/_runner_file_commands/set_env_c0c1fafa-8284-4… | — |
@@ -38,40 +60,7 @@
 | GitHub にだけある | `probe.contexts.github.state` | /home/runner/work/_temp/_runner_file_commands/save_state_c0c1fafa-828… | — |
 | GitHub にだけある | `probe.contexts.github.step_summary` | /home/runner/work/_temp/_runner_file_commands/step_summary_c0c1fafa-8… | — |
 | GitHub にだけある | `probe.contexts.runner.name` | GitHub Actions 1000001418 | — |
-| GitHub にだけある | `probe.env_names[GOROOT_1_27_X64]` | present | — |
 | Local CI にだけある | `probe.env_github.RUNNER_REPOSITORY_URL` | — | http://host.docker.internal:45733/playground050/local-ci-parity |
-
-**解消した違い（27）**
-
-| 種類 | 項目 | GitHub | Local CI |
-| --- | --- | --- | --- |
-| 値が違う | `probe.contexts.github.event_name` | workflow_dispatch | push |
-| 値が違う | `probe.env_github.GITHUB_API_URL` | https://api.github.com | http://host.docker.internal:36119 |
-| 値が違う | `probe.env_github.GITHUB_ARTIFACTS` | /home/runner/work/_temp/_runner_file_commands/artifacts_398a8b81-69a4… | /home/runner/_work/_temp/_runner_file_commands/artifacts_0c36ce21-304… |
-| 値が違う | `probe.env_github.GITHUB_ARTIFACTS_LIST` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_398a8b81… | /home/runner/_work/_temp/_runner_file_commands/artifacts_list_0c36ce2… |
-| 値が違う | `probe.env_github.GITHUB_ENV` | /home/runner/work/_temp/_runner_file_commands/set_env_398a8b81-69a4-4… | /home/runner/_work/_temp/_runner_file_commands/set_env_0c36ce21-304d-… |
-| 値が違う | `probe.env_github.GITHUB_EVENT_NAME` | workflow_dispatch | push |
-| 値が違う | `probe.env_github.GITHUB_GRAPHQL_URL` | https://api.github.com/graphql | http://host.docker.internal:36119/_graphql |
-| 値が違う | `probe.env_github.GITHUB_OUTPUT` | /home/runner/work/_temp/_runner_file_commands/set_output_398a8b81-69a… | /home/runner/_work/_temp/_runner_file_commands/set_output_0c36ce21-30… |
-| 値が違う | `probe.env_github.GITHUB_PATH` | /home/runner/work/_temp/_runner_file_commands/add_path_398a8b81-69a4-… | /home/runner/_work/_temp/_runner_file_commands/add_path_0c36ce21-304d… |
-| 値が違う | `probe.env_github.GITHUB_STATE` | /home/runner/work/_temp/_runner_file_commands/save_state_398a8b81-69a… | /home/runner/_work/_temp/_runner_file_commands/save_state_0c36ce21-30… |
-| 値が違う | `probe.env_github.GITHUB_STEP_SUMMARY` | /home/runner/work/_temp/_runner_file_commands/step_summary_398a8b81-6… | /home/runner/_work/_temp/_runner_file_commands/step_summary_0c36ce21-… |
-| 値が違う | `probe.expressions.EXPR_EVENT` | workflow_dispatch | push |
-| 値が違う | `probe.git.branch` | main | c1a559851edf94b84015bb8cef281581ecea2853 |
-| 値が違う | `probe.git.commit_count` | 54 | 1 |
-| 値が違う | `probe.git.last_commit_author` | github-actions[bot] | local-ci |
-| 値が違う | `probe.tools.node` | v24.22.2 | v24.22.1 |
-| GitHub にだけある | `probe.contexts.github.artifacts` | /home/runner/work/_temp/_runner_file_commands/artifacts_186a84d0-6ffd… | — |
-| GitHub にだけある | `probe.contexts.github.artifacts_list` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_186a84d0… | — |
-| GitHub にだけある | `probe.contexts.github.env` | /home/runner/work/_temp/_runner_file_commands/set_env_186a84d0-6ffd-4… | — |
-| GitHub にだけある | `probe.contexts.github.output` | /home/runner/work/_temp/_runner_file_commands/set_output_186a84d0-6ff… | — |
-| GitHub にだけある | `probe.contexts.github.path` | /home/runner/work/_temp/_runner_file_commands/add_path_186a84d0-6ffd-… | — |
-| GitHub にだけある | `probe.contexts.github.state` | /home/runner/work/_temp/_runner_file_commands/save_state_186a84d0-6ff… | — |
-| GitHub にだけある | `probe.contexts.github.step_summary` | /home/runner/work/_temp/_runner_file_commands/step_summary_186a84d0-6… | — |
-| GitHub にだけある | `probe.contexts.runner.name` | GitHub Actions 1000001241 | — |
-| GitHub にだけある | `probe.env_names[GOROOT_1_24_X64]` | present | — |
-| GitHub にだけある | `reusable-inner.inputs.localci_source` | github:playground050/local-ci@fixes/all | — |
-| Local CI にだけある | `probe.env_github.RUNNER_REPOSITORY_URL` | — | http://host.docker.internal:36119/playground050/local-ci-parity |
 
 ## 要確認（0）
 
@@ -99,14 +88,14 @@
 
 | 種類 | 項目 | GitHub | Local CI |
 | --- | --- | --- | --- |
-| 値が違う | `probe.env_github.GITHUB_ARTIFACTS` | /home/runner/work/_temp/_runner_file_commands/artifacts_9f36aca5-0a45… | /home/runner/_work/_temp/_runner_file_commands/artifacts_d5b5a699-836… |
-| 値が違う | `probe.env_github.GITHUB_ARTIFACTS_LIST` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_9f36aca5… | /home/runner/_work/_temp/_runner_file_commands/artifacts_list_d5b5a69… |
-| 値が違う | `probe.env_github.GITHUB_ENV` | /home/runner/work/_temp/_runner_file_commands/set_env_9f36aca5-0a45-4… | /home/runner/_work/_temp/_runner_file_commands/set_env_d5b5a699-8360-… |
+| 値が違う | `probe.env_github.GITHUB_ARTIFACTS` | /home/runner/work/_temp/_runner_file_commands/artifacts_bf772f57-50ce… | /home/runner/_work/_temp/_runner_file_commands/artifacts_d1d1e4e8-ca4… |
+| 値が違う | `probe.env_github.GITHUB_ARTIFACTS_LIST` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_bf772f57… | /home/runner/_work/_temp/_runner_file_commands/artifacts_list_d1d1e4e… |
+| 値が違う | `probe.env_github.GITHUB_ENV` | /home/runner/work/_temp/_runner_file_commands/set_env_bf772f57-50ce-4… | /home/runner/_work/_temp/_runner_file_commands/set_env_d1d1e4e8-ca4d-… |
 | 値が違う | `probe.env_github.GITHUB_EVENT_PATH` | /home/runner/work/_temp/_github_workflow/event.json | /home/runner/_work/_temp/_github_workflow/event.json |
-| 値が違う | `probe.env_github.GITHUB_OUTPUT` | /home/runner/work/_temp/_runner_file_commands/set_output_9f36aca5-0a4… | /home/runner/_work/_temp/_runner_file_commands/set_output_d5b5a699-83… |
-| 値が違う | `probe.env_github.GITHUB_PATH` | /home/runner/work/_temp/_runner_file_commands/add_path_9f36aca5-0a45-… | /home/runner/_work/_temp/_runner_file_commands/add_path_d5b5a699-8360… |
-| 値が違う | `probe.env_github.GITHUB_STATE` | /home/runner/work/_temp/_runner_file_commands/save_state_9f36aca5-0a4… | /home/runner/_work/_temp/_runner_file_commands/save_state_d5b5a699-83… |
-| 値が違う | `probe.env_github.GITHUB_STEP_SUMMARY` | /home/runner/work/_temp/_runner_file_commands/step_summary_9f36aca5-0… | /home/runner/_work/_temp/_runner_file_commands/step_summary_d5b5a699-… |
+| 値が違う | `probe.env_github.GITHUB_OUTPUT` | /home/runner/work/_temp/_runner_file_commands/set_output_bf772f57-50c… | /home/runner/_work/_temp/_runner_file_commands/set_output_d1d1e4e8-ca… |
+| 値が違う | `probe.env_github.GITHUB_PATH` | /home/runner/work/_temp/_runner_file_commands/add_path_bf772f57-50ce-… | /home/runner/_work/_temp/_runner_file_commands/add_path_d1d1e4e8-ca4d… |
+| 値が違う | `probe.env_github.GITHUB_STATE` | /home/runner/work/_temp/_runner_file_commands/save_state_bf772f57-50c… | /home/runner/_work/_temp/_runner_file_commands/save_state_d1d1e4e8-ca… |
+| 値が違う | `probe.env_github.GITHUB_STEP_SUMMARY` | /home/runner/work/_temp/_runner_file_commands/step_summary_bf772f57-5… | /home/runner/_work/_temp/_runner_file_commands/step_summary_d1d1e4e8-… |
 | 値が違う | `probe.env_github.GITHUB_WORKSPACE` | /home/runner/work/local-ci-parity/local-ci-parity | /home/runner/_work/local-ci-parity/local-ci-parity |
 | 値が違う | `probe.env_github.RUNNER_TEMP` | /home/runner/work/_temp | /home/runner/_work/_temp |
 | 値が違う | `probe.env_github.RUNNER_WORKSPACE` | /home/runner/work/local-ci-parity | /home/runner/_work/local-ci-parity |
@@ -118,9 +107,9 @@
 
 | 種類 | 項目 | GitHub | Local CI |
 | --- | --- | --- | --- |
-| 値が違う | `probe.env_github.GITHUB_API_URL` | https://api.github.com | http://host.docker.internal:45733 |
-| 値が違う | `probe.env_github.GITHUB_GRAPHQL_URL` | https://api.github.com/graphql | http://host.docker.internal:45733/_graphql |
-| Local CI にだけある | `probe.env_github.RUNNER_REPOSITORY_URL` | — | http://host.docker.internal:45733/playground050/local-ci-parity |
+| 値が違う | `probe.env_github.GITHUB_API_URL` | https://api.github.com | http://host.docker.internal:45505 |
+| 値が違う | `probe.env_github.GITHUB_GRAPHQL_URL` | https://api.github.com/graphql | http://host.docker.internal:45505/_graphql |
+| Local CI にだけある | `probe.env_github.RUNNER_REPOSITORY_URL` | — | http://host.docker.internal:45505/playground050/local-ci-parity |
 | 値が違う | `probe.git.remote` | https://github.com/playground050/local-ci-parity | http://127.0.0.1/playground050/local-ci-parity |
 
 </details>
@@ -131,7 +120,7 @@
 | --- | --- | --- | --- |
 | 値が違う | `probe.system.locale` | C.UTF-8 | "" |
 | 値が違う | `probe.system.os_release` | Ubuntu 26.04.1 LTS | Ubuntu 24.04.5 LTS |
-| 値が違う | `probe.tools.ansible` | ansible [core 2.21.6] | null |
+| 値が違う | `probe.tools.ansible` | ansible [core 2.22.0] | null |
 | 値が違う | `probe.tools.bash` | GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu) | GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu) |
 | 値が違う | `probe.tools.curl` | curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1… | curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.… |
 | 値が違う | `probe.tools.docker` | Docker version 29.4.2, build 055a478 | Docker version 29.9.2, build a82e528 |
@@ -247,8 +236,8 @@
 
 | 種類 | 項目 | GitHub | Local CI |
 | --- | --- | --- | --- |
-| 値が違う | `probe.git.branch` | main | 8977e6a856bf4383cfaa91c8694b9d04170c061c |
-| 値が違う | `probe.git.commit_count` | 59 | 1 |
+| 値が違う | `probe.git.branch` | main | d964feecbfab82ad7cc65f1af9455ffdd1c37e9e |
+| 値が違う | `probe.git.commit_count` | 64 | 1 |
 | 値が違う | `probe.git.last_commit_author` | playground050 | local-ci |
 | 値が違う | `probe.git.status_clean` | true | false |
 
@@ -273,23 +262,23 @@
 | GitHub にだけある | `probe.contexts.github.action_repository` | "" | — |
 | GitHub にだけある | `probe.contexts.github.api_url` | https://api.github.com | — |
 | GitHub にだけある | `probe.contexts.github.artifact_cache_size_limit` | 10 | — |
-| GitHub にだけある | `probe.contexts.github.artifacts` | /home/runner/work/_temp/_runner_file_commands/artifacts_c0c1fafa-8284… | — |
-| GitHub にだけある | `probe.contexts.github.artifacts_list` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_c0c1fafa… | — |
+| GitHub にだけある | `probe.contexts.github.artifacts` | /home/runner/work/_temp/_runner_file_commands/artifacts_8133ce9d-b8b4… | — |
+| GitHub にだけある | `probe.contexts.github.artifacts_list` | /home/runner/work/_temp/_runner_file_commands/artifacts_list_8133ce9d… | — |
 | GitHub にだけある | `probe.contexts.github.base_ref` | "" | — |
-| GitHub にだけある | `probe.contexts.github.env` | /home/runner/work/_temp/_runner_file_commands/set_env_c0c1fafa-8284-4… | — |
+| GitHub にだけある | `probe.contexts.github.env` | /home/runner/work/_temp/_runner_file_commands/set_env_8133ce9d-b8b4-4… | — |
 | GitHub にだけある | `probe.contexts.github.event_path` | /home/runner/work/_temp/_github_workflow/event.json | — |
 | GitHub にだけある | `probe.contexts.github.graphql_url` | https://api.github.com/graphql | — |
 | 値が違う | `probe.contexts.github.head_ref` | "" | main |
 | Local CI にだけある | `probe.contexts.github.head_sha` | — | 0000000000000000000000000000000000000000 |
 | GitHub にだけある | `probe.contexts.github.job` | probe | — |
-| GitHub にだけある | `probe.contexts.github.output` | /home/runner/work/_temp/_runner_file_commands/set_output_c0c1fafa-828… | — |
-| GitHub にだけある | `probe.contexts.github.path` | /home/runner/work/_temp/_runner_file_commands/add_path_c0c1fafa-8284-… | — |
+| GitHub にだけある | `probe.contexts.github.output` | /home/runner/work/_temp/_runner_file_commands/set_output_8133ce9d-b8b… | — |
+| GitHub にだけある | `probe.contexts.github.path` | /home/runner/work/_temp/_runner_file_commands/add_path_8133ce9d-b8b4-… | — |
 | GitHub にだけある | `probe.contexts.github.ref_protected` | false | — |
 | GitHub にだけある | `probe.contexts.github.repositoryUrl` | git://github.com/playground050/local-ci-parity.git | — |
 | GitHub にだけある | `probe.contexts.github.repository_visibility` | public | — |
 | GitHub にだけある | `probe.contexts.github.secret_source` | <removed> | — |
-| GitHub にだけある | `probe.contexts.github.state` | /home/runner/work/_temp/_runner_file_commands/save_state_c0c1fafa-828… | — |
-| GitHub にだけある | `probe.contexts.github.step_summary` | /home/runner/work/_temp/_runner_file_commands/step_summary_c0c1fafa-8… | — |
+| GitHub にだけある | `probe.contexts.github.state` | /home/runner/work/_temp/_runner_file_commands/save_state_8133ce9d-b8b… | — |
+| GitHub にだけある | `probe.contexts.github.step_summary` | /home/runner/work/_temp/_runner_file_commands/step_summary_8133ce9d-b… | — |
 | GitHub にだけある | `probe.contexts.github.token` | <removed> | — |
 | GitHub にだけある | `probe.contexts.github.triggering_actor` | playground050 | — |
 | GitHub にだけある | `probe.contexts.github.workflow` | parity-weekly | — |
@@ -305,7 +294,7 @@
 | 種類 | 項目 | GitHub | Local CI |
 | --- | --- | --- | --- |
 | GitHub にだけある | `probe.contexts.runner.environment` | github-hosted | — |
-| GitHub にだけある | `probe.contexts.runner.name` | GitHub Actions 1000001418 | — |
+| GitHub にだけある | `probe.contexts.runner.name` | GitHub Actions 1000001613 | — |
 | GitHub にだけある | `probe.contexts.runner.temp` | /home/runner/work/_temp | — |
 | GitHub にだけある | `probe.contexts.runner.tool_cache` | /opt/hostedtoolcache | — |
 | GitHub にだけある | `probe.contexts.runner.workspace` | /home/runner/work/local-ci-parity | — |
